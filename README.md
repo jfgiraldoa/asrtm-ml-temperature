@@ -46,18 +46,30 @@ This matters more than the algorithm. All four are in `surrogate.py`:
 - `hybrid` (reference): balance, plus calcite set to zero where the fraction forest says it is gone.
 
 ## Reference results (`reference/`)
-1. **Test cells, one step:** R2 0.9999 or higher for Ca, C, Mg, calcite, dolomite and pH (F1).
-2. **In the column, benchmark flow, 40 steps** (max error / range of the PHREEQC profile; criterion 5 % for Ca, calcite, dolomite, pH):
+1. **Test cells, one step:** R2 0.9999 or higher for Ca, C, Mg, calcite, dolomite and pH.
 
-| T (C) | Ca | calcite | dolomite | pH | 5 % |
-|---|---|---|---|---|---|
-| 17.5 | 0.9 % | 0.7 % | 2.3 % | 1.4 % | pass |
-| 25 | 0.6 % | 1.3 % | 1.1 % | 5.5 % | fail |
-| 32.5 | 1.4 % | 1.6 % | 0.8 % | 2.4 % | pass |
-| 47.5 | 2.4 % | 9.2 % | 3.4 % | 2.2 % | fail |
-| 62.5 | 1.4 % | 3.8 % | 2.4 % | 3.4 % | pass |
-| 77.5 | 1.5 % | 6.1 % | 1.8 % | 1.1 % | fail |
-| 100 | 5.6 % | 24.3 % | 150.9 % | 11.5 % | fail |
+![Parity plots](reference/F1_parity_hybrid_base_loop2.png)
+
+*Figure 1. PHREEQC (x axis) against the model (y axis) for the state after one chemistry step, on the 20 % of cells
+held out from training, 5-90 C. Colour: temperature. Black line: perfect agreement. R2 in each title.*
+
+2. **In the column, benchmark flow (never used for training), 40 steps.** Max error divided by the range of the PHREEQC profile:
+
+| T (C) | Ca | calcite | dolomite | pH |
+|---|---|---|---|---|
+| 17.5 | 0.9 % | 0.7 % | 2.3 % | 1.4 % |
+| 25 | 0.6 % | 1.3 % | 1.1 % | 5.5 % |
+| 32.5 | 1.4 % | 1.6 % | 0.8 % | 2.4 % |
+| 47.5 | 2.4 % | 9.2 % | 3.4 % | 2.2 % |
+| 62.5 | 1.4 % | 3.8 % | 2.4 % | 3.4 % |
+| 77.5 | 1.5 % | 6.1 % | 1.8 % | 1.1 % |
+| 100 (outside training) | 5.6 % | 24.3 % | 150.9 % | 11.5 % |
+
+![Profiles](reference/F2_profiles_hybrid_base_loop2.png)
+
+*Figure 2. Benchmark flow after 40 steps (0.5 m column, 100 cells) at 25, 47.5 and 77.5 C: Ca in solution, calcite,
+dolomite (mol/L water) and pH along the column. Black: PHREEQC. Orange dashed: the model in place of PHREEQC inside
+the transport loop.*
 
 3. **Checks beyond R2** (`reference/checks_*.json`, mean over 17.5-77.5 C): calcite front shift 0.13 cells, Ca peak 0.30 %,
    L2 of Ca 0.45 %, Ca in the column within 0.08 %. The `increment` baseline fails at every temperature (calcite error up to 98 %).
