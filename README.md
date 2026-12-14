@@ -73,3 +73,6 @@ Main message so far: a high R2 on single steps does not guarantee a good result 
 - H and O are not transported (as in the parent engine), so the pH is not fully determined by the inputs.
 - The dolomite activation energies (36.1 and 52.2 kJ/mol, `chemistry.py`) must be checked against Palandri & Kharaka (2004).
 - Only random forests so far; a forest does not interpolate smoothly between temperatures.
+
+## License
+MIT (see LICENSE). `database/phreeqc.dat` is the standard database distributed with PHREEQC (USGS).
