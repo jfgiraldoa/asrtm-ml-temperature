@@ -1,4 +1,4 @@
-name: asrtm-ml
+name: ml-rtm-temperature
 channels: [conda-forge]
 dependencies:
   - python=3.12
@@ -11,4 +11,3 @@ dependencies:
   - git
   - pip:
       - "adaptdg @ git+https://github.com/jfgiraldoa/adaptdg.git@b9ea8daa880977188241f12f0a75529d05cb5a55"
-      - "asrtm-dg @ git+https://github.com/jfgiraldoa/asrtm-phreeqc.git@dd9adda3f8e278e097433ea7bee59132861e41a0"

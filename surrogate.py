@@ -1,6 +1,6 @@
 """The trained model, usable in place of PHREEQC.
 
-`SurrogateEngine` has the interface of the asrtm-phreeqc engines (`snapshot`, `react`, `boundary`), so the transport code
+`SurrogateEngine` has the interface of the PHREEQC engine in chemistry.py (`snapshot`, `react`, `boundary`), so the transport code
 receives it instead of `ThermalEngesgaard` and does not know which one it is calling. The forest is stored as plain arrays
 and evaluated with numpy.
 

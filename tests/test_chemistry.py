@@ -1,23 +1,23 @@
-"""Checks of the thermal engine. Run: python tests/test_chemistry.py"""
+"""Checks of the chemistry. Run: python tests/test_chemistry.py"""
 import sys
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from asrtm_dg import EngesgaardPhreeqcRM
 from chemistry import COMPONENTS, ThermalEngesgaard
 import cases
 
-n, dt, rng = 50, 533.0, np.random.default_rng(0)
-a = EngesgaardPhreeqcRM(cells=n, database=cases.DATABASE)
-b = ThermalEngesgaard(cells=n, database=cases.DATABASE, temperature=25.0)
+dt = 533.0
+# 1. the coupled column at 25 and 62.5 C equals the stored reference (at 25 C it matches the ASRTM Engesgaard benchmark)
+ref = np.load(Path(__file__).parent / "column_reference.npz")
 worst = 0.0
-for _ in range(8):
-    f = rng.random(n) * 0.3
-    tot = {c: (1 - f) * a.snapshot.concentrations[c] + f * a.boundary[c] for c in COMPONENTS}
-    sa, sb = a.react(tot, time_step=dt), b.react(tot, time_step=dt)
-    for x, y in [(sa.concentrations[c], sb.concentrations[c]) for c in COMPONENTS] + [(sa.calcite, sb.calcite), (sa.dolomite, sb.dolomite), (sa.ph, sb.ph)]:
-        worst = max(worst, np.abs(x - y).max() / max(np.abs(x).max(), 1e-30))
-print(f"1. T = 25 C reproduces the original engine: max relative difference {worst:.1e}, max dolomite {sa.dolomite.max():.1e}")
+for T in (25.0, 62.5):
+    e = ThermalEngesgaard(cells=cases.CELLS, database=cases.DATABASE, temperature=T)
+    x = cases.run_1d(e); s = e.snapshot
+    got = {**s.concentrations, "calcite": s.calcite, "dolomite": s.dolomite, "pH": s.ph}
+    for k in ("Ca", "C", "Cl", "Mg", "calcite", "dolomite", "pH"):
+        r = ref[f"{T}_{k}"]
+        worst = max(worst, np.abs(got[k] - r).max() / np.abs(r).max())
+print(f"1. column at 25 and 62.5 C equals the stored reference: max relative difference {worst:.1e}")
 assert worst < 1e-8
 
 T = np.array([5.0, 25, 45, 65, 85])

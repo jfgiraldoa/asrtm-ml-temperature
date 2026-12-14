@@ -3,15 +3,15 @@
 A random forest learns what PHREEQC does in one time step and then takes PHREEQC's place inside a transport code.
 Case: the Engesgaard calcite-dolomite column (Mg/Cl water dissolves calcite, dolomite forms and dissolves), from 5 to 90 C.
 
-- Chemistry: PHREEQC through `asrtm-phreeqc` (package `asrtm_dg`), plus a temperature per cell and an Arrhenius dolomite rate.
-- Transport: `adaptdg`, 1D (numpy/scipy). Neither package is copied here; both are installed at fixed versions.
+- Chemistry: PHREEQC through PhreeqcRM (`chemistry.py`), with a temperature per cell and an Arrhenius dolomite rate.
+- Transport: `adaptdg` 1D (numpy/scipy), installed at a fixed version. Everything else is in this repository.
 - This repository is the **reference**: it runs, its numbers are below, and it has known limits (end of this file).
 
 ## Install
 ```bash
 conda env create -f environment.yml
-conda activate asrtm-ml
-python tests/test_chemistry.py          # 4 checks of the chemistry, about 10 s
+conda activate ml-rtm-temperature
+python tests/test_chemistry.py          # 4 checks of the chemistry, about 20 s
 ```
 
 ## Run
