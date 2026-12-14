@@ -1,0 +1,12 @@
+{
+ "seed": 42,
+ "flows": {"courant": [0.25, 0.5, 0.75, 1.0], "diffusion_number": [0.1, 0.5, 1.33916],
+           "note": "Courant v dt/dx and D dt/dx^2; (1.0, 1.33916) is the Engesgaard benchmark, never used for training"},
+ "data": {
+  "base":    {"runs_per_flow": 18, "range": [5, 90], "note": "198 runs, each at a different temperature (stratified)"},
+  "control": {"runs_per_flow": 30, "range": [5, 90], "note": "330 runs: same PHREEQC budget as base + 2 loop retrainings"}
+ },
+ "loop_retraining": {"iterations": 2, "runs_per_flow": 6},
+ "test_temperatures": {"interpolation": [17.5, 25.0, 32.5, 47.5, 62.5, 77.5], "extrapolation": [100.0]},
+ "criterion": "Written before training. On the benchmark flow (never trained), after 40 steps inside the transport loop, a model passes at a temperature if max|error| / range of the PHREEQC profile is at most 5 % for Ca, calcite, dolomite and pH. Extrapolation is reported, not required."
+}
