@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The whole reference: data, baseline and reference models, column test, figures. About 40 min on a laptop.
+# The whole reference: data, baseline and reference models, column test, figures. About 12 min on a recent laptop.
 set -euo pipefail
 cd "$(dirname "$0")"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1

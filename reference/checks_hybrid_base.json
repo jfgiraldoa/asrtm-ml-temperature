@@ -1,0 +1,66 @@
+{
+ "per_temperature": [
+  {
+   "T": 17.5,
+   "front_shift_cells": 0.04006383092921007,
+   "Ca_peak_error_pct": 0.11780166494748112,
+   "Ca_L2_pct": 0.2977640132473964,
+   "inventory_Ca_pct": -0.020578897237100158,
+   "inventory_C_pct": -0.02057827349213337,
+   "inventory_Mg_pct": 2.927319275869422e-07
+  },
+  {
+   "T": 25.0,
+   "front_shift_cells": -0.03335855356141893,
+   "Ca_peak_error_pct": -0.3308111828786209,
+   "Ca_L2_pct": 0.46431860303917427,
+   "inventory_Ca_pct": 0.0158394450996191,
+   "inventory_C_pct": 0.016143349675434848,
+   "inventory_Mg_pct": 0.00014179702063632504
+  },
+  {
+   "T": 32.5,
+   "front_shift_cells": 0.16200344706578942,
+   "Ca_peak_error_pct": 0.526772001667708,
+   "Ca_L2_pct": 1.015324261852398,
+   "inventory_Ca_pct": 0.024784106293562758,
+   "inventory_C_pct": 0.0249048418152098,
+   "inventory_Mg_pct": 5.5524518360883235e-05
+  },
+  {
+   "T": 47.5,
+   "front_shift_cells": -0.0888565897227689,
+   "Ca_peak_error_pct": -0.054220340308741566,
+   "Ca_L2_pct": 1.7202572041955728,
+   "inventory_Ca_pct": 0.0812089805239502,
+   "inventory_C_pct": 0.08125931412974463,
+   "inventory_Mg_pct": 2.2430267243578328e-05
+  },
+  {
+   "T": 62.5,
+   "front_shift_cells": -0.10845909404609834,
+   "Ca_peak_error_pct": 0.6285047837849778,
+   "Ca_L2_pct": 0.762303375843102,
+   "inventory_Ca_pct": 0.053927337309711554,
+   "inventory_C_pct": 0.05396752336122024,
+   "inventory_Mg_pct": 1.731602059518167e-05
+  },
+  {
+   "T": 77.5,
+   "front_shift_cells": -0.27120990823201746,
+   "Ca_peak_error_pct": 1.030445507024047,
+   "Ca_L2_pct": 0.5952540416842063,
+   "inventory_Ca_pct": 0.04240611383594661,
+   "inventory_C_pct": 0.042430407685323246,
+   "inventory_Mg_pct": 1.0155230145691974e-05
+  }
+ ],
+ "mean_abs": {
+  "front_shift_cells": 0.11732523725955052,
+  "Ca_peak_error_pct": 0.44809258010192937,
+  "Ca_L2_pct": 0.8092035833103082,
+  "inventory_Ca_pct": 0.03979081338331506,
+  "inventory_C_pct": 0.039880618359844355,
+  "inventory_Mg_pct": 4.1252631484874534e-05
+ }
+}

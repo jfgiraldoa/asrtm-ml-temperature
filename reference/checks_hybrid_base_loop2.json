@@ -1,0 +1,66 @@
+{
+ "per_temperature": [
+  {
+   "T": 17.5,
+   "front_shift_cells": 0.022134255853531463,
+   "Ca_peak_error_pct": 0.09786341641728757,
+   "Ca_L2_pct": 0.1644032031757173,
+   "inventory_Ca_pct": 0.0066625539862696925,
+   "inventory_C_pct": 0.006663057817979379,
+   "inventory_Mg_pct": 2.4014417121520637e-07
+  },
+  {
+   "T": 25.0,
+   "front_shift_cells": 0.026410232966672668,
+   "Ca_peak_error_pct": 0.11465147918292562,
+   "Ca_L2_pct": 0.1916532342943061,
+   "inventory_Ca_pct": 0.015464168713763549,
+   "inventory_C_pct": 0.015465134144010406,
+   "inventory_Mg_pct": 4.539349562904249e-07
+  },
+  {
+   "T": 32.5,
+   "front_shift_cells": 0.044459089402515424,
+   "Ca_peak_error_pct": 0.40491487690221817,
+   "Ca_L2_pct": 0.2874729209559176,
+   "inventory_Ca_pct": 0.024718613013119395,
+   "inventory_C_pct": 0.02472211434405569,
+   "inventory_Mg_pct": 1.6155141668861006e-06
+  },
+  {
+   "T": 47.5,
+   "front_shift_cells": -0.24103909408001448,
+   "Ca_peak_error_pct": 0.5837237114665328,
+   "Ca_L2_pct": 0.8990164015178962,
+   "inventory_Ca_pct": 0.08176113534628104,
+   "inventory_C_pct": 0.08185323003244704,
+   "inventory_Mg_pct": 4.1027252373204703e-05
+  },
+  {
+   "T": 62.5,
+   "front_shift_cells": -0.20717332915166645,
+   "Ca_peak_error_pct": 0.14686747315710846,
+   "Ca_L2_pct": 0.5949784334204239,
+   "inventory_Ca_pct": -0.04970010276129644,
+   "inventory_C_pct": -0.04956095301946739,
+   "inventory_Mg_pct": 5.991844147512637e-05
+  },
+  {
+   "T": 77.5,
+   "front_shift_cells": -0.2673493470691291,
+   "Ca_peak_error_pct": -0.4568483406500734,
+   "Ca_L2_pct": 0.535377783084314,
+   "inventory_Ca_pct": 0.008575930341780946,
+   "inventory_C_pct": 0.008577477462234917,
+   "inventory_Mg_pct": 6.485793457855493e-07
+  }
+ ],
+ "mean_abs": {
+  "front_shift_cells": 0.13476089142058825,
+  "Ca_peak_error_pct": 0.3008115496293577,
+  "Ca_L2_pct": 0.44548366274142914,
+  "inventory_Ca_pct": 0.031147084027085176,
+  "inventory_C_pct": 0.031140327803365803,
+  "inventory_Mg_pct": 1.7317311081418058e-05
+ }
+}
